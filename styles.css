@@ -523,6 +523,10 @@ input[aria-invalid="true"] { border-color: var(--rouge-basque); }
 .nourrir-titre { font-size: var(--t-grand); font-weight: 800; text-wrap: balance; }
 .nourrir-texte { margin-top: var(--e-3); max-width: 38rem; }
 
+.bloc-large { grid-column: 1 / -1; padding-top: var(--e-7); border-top: var(--filet) solid var(--encre); }
+.frelons-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-7); align-items: start; }
+.frelons-grille h3 { margin-top: var(--e-5); }
+
 .coche {
   display: flex;
   align-items: center;
@@ -607,6 +611,8 @@ thead th {
   .suivi { grid-template-columns: minmax(0, 1fr); }
   .suivi .bloc + .bloc { padding-top: var(--e-7); border-top: var(--filet) solid var(--encre); }
   .limites { grid-template-columns: minmax(0, 1fr); gap: var(--e-4); }
+  .frelons-grille { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .frelons-grille h3 { margin-top: var(--e-6); }
 }
 
 /* ------------------------------------------------------------------

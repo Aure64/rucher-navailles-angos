@@ -271,7 +271,46 @@
       texte: 'En pleine saison, les abeilles trouvent ce qu\u2019il leur faut. Ne nourrissez qu\u2019en cas de disette, et jamais avec les hausses posées.' };
   }
 
+  /* ------------------------------------------------------------------
+     Frelons asiatiques
+     ------------------------------------------------------------------ */
+
+  function conseilFrelons(jour, jours) {
+    var m = mois(jour);
+    var d = numero(jour);
+    var prochains = (jours || []).slice(0, 5);
+    var douceur = prochains.length ? Math.round(moyenne(prochains, 'tmax')) : null;
+
+    if ((m === 2 && d >= 15) || m === 3 || m === 4 || (m === 5 && d <= 15)) {
+      if (douceur !== null && douceur < 13) {
+        return { etat: 'veille', titre: 'Préparer les pièges',
+          texte: 'Les reines fondatrices sortent d\u2019hivernage aux premiers jours doux. Il fait encore frais (' + douceur + ' °C) : préparez des pièges sélectifs, à poser près du rucher dès que les journées passent 13 °C.' };
+      }
+      return { etat: 'oui', titre: 'Piéger les fondatrices',
+        texte: 'Les reines fondatrices cherchent où bâtir leur nid' + (douceur !== null ? ' (' + douceur + ' °C en journée)' : '') + '. Posez des pièges sélectifs près du rucher et relevez-les souvent : chaque reine prise est un nid en moins, dans un rayon d\u2019environ 200 m.' };
+    }
+    if (m === 5 || m === 6) {
+      return { etat: 'veille', titre: 'Repérer les nids',
+        texte: 'Les premiers nids sont petits et bas (abris, haies, avant-toits). Retirez les pièges de printemps et signalez tout nid à la mairie pour le faire détruire.' };
+    }
+    if (m === 7) {
+      return { etat: 'oui', titre: 'Protéger les entrées',
+        texte: 'Les premiers frelons arrivent devant les ruches. Posez dès maintenant réducteurs d\u2019entrée ou muselières, et la harpe électrique si vous en avez une : elle est plus efficace installée tôt.' };
+    }
+    if (m >= 8 && m <= 10) {
+      return { etat: 'oui', titre: 'Pression forte',
+        texte: 'C\u2019est le pic de prédation : les frelons en vol stationnaire bloquent les butineuses. Gardez muselières et réducteurs en place, surveillez les réserves des ruches affaiblies, et ne piégez que si le rucher est très attaqué.' };
+    }
+    if (m === 11) {
+      return { etat: 'veille', titre: 'Fin de saison des frelons',
+        texte: 'La pression retombe avec le froid. Laissez les protections tant que vous voyez des frelons devant les ruches.' };
+    }
+    return { etat: 'non', titre: 'Période calme',
+      texte: 'Les colonies de frelons meurent avec l\u2019hiver et les nids restent vides. Rien à faire au rucher, sinon préparer les pièges pour février.' };
+  }
+
   var logique = {
+    conseilFrelons: conseilFrelons,
     SEUILS: SEUILS, evaluerJour: evaluerJour, construireJours: construireJours,
     conseilNourrissement: conseilNourrissement, raison: raison, phrasesCriteres: phrasesCriteres,
     ecartJours: ecartJours, horsSaison: horsSaison
@@ -554,6 +593,11 @@
     el('nourrir').dataset.etat = conseil.etat;
     el('nourrir-titre').textContent = conseil.titre;
     el('nourrir-texte').textContent = conseil.texte;
+
+    var frelons = conseilFrelons(etat.aujourdhui, etat.jours);
+    el('frelons').dataset.etat = frelons.etat;
+    el('frelons-titre').textContent = frelons.titre;
+    el('frelons-texte').textContent = frelons.texte;
   }
 
   /* --- Ensemble ---------------------------------------------------- */

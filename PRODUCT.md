@@ -29,6 +29,7 @@ Dire, pour le rucher de Navailles-Angos, quels jours la météo se prête à la 
 - Verdict du jour et prévisions sur les jours à venir (bon, moyen, à éviter), avec les critères expliqués.
 - Journal des récoltes : date de chaque récolte, jours écoulés depuis la dernière.
 - Conseil de nourrissement selon la saison, la température et l'état du rucher (hausses posées ou non).
+- Conseil sur le frelon asiatique selon la période de l'année et la douceur (piégeage des fondatrices, repérage des nids, protection des entrées).
 - Seuils météo de récolte : choisis par le concepteur à partir de sources apicoles qui ne donnent pas de chiffres uniques. Ils doivent rester visibles et présentés comme des repères, pas comme des vérités.
 - La précision météo est celle du modèle (maille d'environ 1,5 km), pas celle de la parcelle.
 - Non décidé : partage des données entre appareils, plusieurs ruchers, suivi par ruche.
