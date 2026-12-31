@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rucher de Navailles-Angos : quand récolter</title>
+  <meta name="description" content="Jours favorables à la récolte du miel, suivi des récoltes et conseil de nourrissement pour le rucher de Navailles-Angos.">
+  <meta name="theme-color" content="#3A2510">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='8' width='24' height='22' fill='%23F6B21B'/%3E%3Crect x='2' y='3' width='28' height='6' fill='%233A2510'/%3E%3Crect x='11' y='25' width='10' height='2' fill='%233A2510'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="evitement" href="#verdict">Aller au verdict du jour</a>
+
+  <header class="entete">
+    <div class="cadre entete-cadre">
+      <p class="entete-nom"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="17" cy="15" rx="9" ry="6" transform="rotate(-25 17 15)" fill="#FFFDF6" stroke="#3A2510" stroke-width="2"/><ellipse cx="30" cy="13" rx="9" ry="6" transform="rotate(20 30 13)" fill="#FFFDF6" stroke="#3A2510" stroke-width="2"/><ellipse cx="24" cy="29" rx="15" ry="11" fill="#F6B21B" stroke="#3A2510" stroke-width="2"/><path d="M18 19.5v19M26 18.2v21.6M33 20.5v17" stroke="#3A2510" stroke-width="4"/><circle cx="12.5" cy="27" r="1.6" fill="#3A2510"/></svg>Rucher de Navailles-Angos</p>
+      <div class="bascule" role="group" aria-label="Données affichées">
+        <button type="button" data-mode="live" aria-pressed="true">En direct</button>
+        <button type="button" data-mode="demo" aria-pressed="false">Exemple en saison</button>
+      </div>
+    </div>
+  </header>
+
+  <p class="bandeau-demo" id="bandeau-demo" hidden>
+    <span class="cadre" id="bandeau-texte"></span>
+  </p>
+
+  <main>
+    <section class="verdict" id="verdict" data-verdict="loading" aria-live="polite" aria-busy="true">
+      <div class="cadre verdict-cadre">
+        <div class="verdict-texte">
+          <h1 id="verdict-titre">Lecture de la météo</h1>
+          <p class="verdict-date" id="verdict-date">Un instant.</p>
+          <p class="verdict-raison" id="verdict-raison"></p>
+          <button type="button" class="bouton bouton-panneau" id="prochain" hidden></button>
+          <button type="button" class="bouton bouton-panneau" id="reessayer" hidden>Réessayer</button>
+        </div>
+        <ul class="criteres" id="criteres" aria-label="Critères de récolte"></ul>
+      </div>
+    </section>
+
+    <section class="jours" id="jours" data-etat="loading" aria-labelledby="jours-titre">
+      <div class="cadre">
+        <div class="jours-tete">
+          <div>
+            <h2 id="jours-titre">Les jours à venir</h2>
+            <p class="aide">Choisissez une alvéole pour voir le détail du jour.</p>
+          </div>
+          <svg class="abeille-vol" viewBox="0 0 208 72" aria-hidden="true"><path d="M4 60c30-34 52 8 78-18s40-30 62-14" fill="none" stroke="#9A5700" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/><g transform="translate(150 6)"><ellipse cx="17" cy="15" rx="9" ry="6" transform="rotate(-25 17 15)" fill="#FFFDF6" stroke="#3A2510" stroke-width="2"/><ellipse cx="30" cy="13" rx="9" ry="6" transform="rotate(20 30 13)" fill="#FFFDF6" stroke="#3A2510" stroke-width="2"/><ellipse cx="24" cy="29" rx="15" ry="11" fill="#F6B21B" stroke="#3A2510" stroke-width="2"/><path d="M18 19.5v19M26 18.2v21.6M33 20.5v17" stroke="#3A2510" stroke-width="4"/><circle cx="37" cy="27" r="1.6" fill="#3A2510"/></g></svg>
+        </div>
+        <ol class="ruches" id="ruches-1" aria-label="Cette semaine"></ol>
+        <div id="semaine-2">
+          <h3>Semaine suivante <span>tendance, moins fiable</span></h3>
+          <ol class="ruches" id="ruches-2" aria-label="Semaine suivante"></ol>
+        </div>
+        <ul class="legende" aria-label="Légende des couleurs">
+          <li data-verdict="good">Bon jour</li>
+          <li data-verdict="mid">Jour moyen</li>
+          <li data-verdict="bad">Pas de récolte</li>
+          <li data-verdict="off">Hors saison</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="cadre suivi">
+      <section class="bloc" aria-labelledby="journal-titre">
+        <h2 id="journal-titre">Récoltes du rucher</h2>
+        <p class="note-demo" id="note-demo" hidden>Exemple : rien n’est enregistré dans ce mode.</p>
+
+        <div class="compteur" id="compteur" data-vide="true">
+          <p class="compteur-nombre" id="compteur-nombre">–</p>
+          <p class="compteur-texte" id="compteur-texte"></p>
+        </div>
+
+        <form class="formulaire" id="formulaire" novalidate>
+          <div class="champ">
+            <label for="recolte-date">Date de la récolte</label>
+            <input type="date" id="recolte-date" name="date" required aria-describedby="recolte-erreur">
+          </div>
+          <div class="champ champ-large">
+            <label for="recolte-note">Note <span class="facultatif">facultatif</span></label>
+            <input type="text" id="recolte-note" name="note" maxlength="80" autocomplete="off">
+          </div>
+          <button type="submit" class="bouton">Enregistrer la récolte</button>
+          <p class="erreur" id="recolte-erreur" role="alert" hidden></p>
+        </form>
+
+        <p class="annulation" id="annulation" role="status" hidden>
+          Récolte supprimée. <button type="button" class="lien" id="annuler">Annuler</button>
+        </p>
+
+        <h3 id="recoltes-titre" hidden>Récoltes notées</h3>
+        <ul class="tampons" id="recoltes"></ul>
+      </section>
+
+      <section class="bloc" aria-labelledby="nourrir-section">
+        <h2 id="nourrir-section">Nourrir les abeilles</h2>
+
+        <div class="nourrir" id="nourrir" data-etat="non" aria-live="polite">
+          <p class="nourrir-titre" id="nourrir-titre"></p>
+          <p class="nourrir-texte" id="nourrir-texte"></p>
+        </div>
+
+        <label class="coche">
+          <input type="checkbox" id="hausses">
+          <span>Les hausses sont posées sur les ruches</span>
+        </label>
+
+        <h3>Les règles suivies</h3>
+        <ul class="regles">
+          <li>Jamais de sirop avec les hausses posées : il se retrouverait dans le miel.</li>
+          <li>De mi-août à début octobre : sirop léger pour relancer la ponte, puis sirop lourd pour les réserves.</li>
+          <li>En hiver : pas de sirop, du candi sur les ruches légères.</li>
+          <li>Au printemps : sirop léger seulement quand les journées dépassent 16 °C.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="reperes" aria-labelledby="reperes-titre">
+      <div class="cadre">
+        <h2 id="reperes-titre">Les repères utilisés</h2>
+        <p class="reperes-intro">Les sources apicoles disent de récolter par temps sec et ensoleillé, sans donner de chiffres uniques. Les seuils ci-dessous sont des repères raisonnables, à ajuster à votre pratique. Un jour est « bon » s’il offre au moins deux heures de suite dans la colonne « Bon » entre 9 h et 18 h.</p>
+
+        <div class="tableau-defile">
+          <table>
+            <thead>
+              <tr><th scope="col">Critère</th><th scope="col">Bon</th><th scope="col">Limite</th><th scope="col">Non</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Pluie</th><td>Aucune, veille sèche</td><td>Quelques gouttes, ou pluie la veille</td><td>1 mm ou plus</td></tr>
+              <tr><th scope="row">Humidité de l’air</th><td>Moins de 70 %</td><td>70 à 80 %</td><td>Plus de 80 %</td></tr>
+              <tr><th scope="row">Vent</th><td>Moins de 20 km/h</td><td>20 à 30 km/h</td><td>Plus de 30 km/h</td></tr>
+              <tr><th scope="row">Température</th><td>18 à 30 °C</td><td>15 à 18 °C, ou 30 à 33 °C</td><td>Moins de 15 °C, plus de 33 °C</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="limites">
+          <p><strong>Le réfractomètre tranche.</strong> La météo dit quel jour ouvrir les ruches. Elle ne dit pas si le miel est mûr : il doit contenir moins de 18 % d’eau, même operculé.</p>
+          <p><strong>Une prévision, pas une mesure.</strong> Les chiffres viennent d’un modèle météo dont la maille fait quelques kilomètres. Ils valent pour le secteur de Navailles-Angos, pas pour une parcelle précise.</p>
+        </div>
+
+        <h3>Sources</h3>
+        <ul class="sources">
+          <li><a href="https://www.cari.be/IMG/pdf/140_fiche1.pdf">CARI, fiche pratique sur la récolte</a></li>
+          <li><a href="https://www.apiservices.biz/documents/articles-fr/quand_recolter_miel.pdf">Apiservices, « Quand récolter le miel »</a></li>
+          <li><a href="https://www.service-public.pf/dag/wp-content/uploads/sites/28/2024/04/Fiche-technique-Humidite.pdf">Direction de l’agriculture de Polynésie française, fiche « Humidité »</a></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/39643781/">Revue scientifique sur la météo et la production de miel</a></li>
+          <li><a href="https://www.reussir.fr/apiculture/pourquoi-faut-il-nourrir-ses-colonies">Réussir Apiculture, « Pourquoi faut-il nourrir ses colonies ? »</a></li>
+          <li><a href="https://www.apiservices.biz/documents/articles-fr/le_nourrissement.pdf">Apiservices, « Le nourrissement »</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="cadre">
+      <p>Données météo : <a href="https://open-meteo.com/">Open-Meteo</a> (licence CC BY 4.0). Point de calcul : 43,4147° N, 0,3411° O.</p>
+      <p>Site d’exemple. Les récoltes notées restent dans ce navigateur.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-31T15:45:48.735Z",
+        "reason": "Claude: false positive, the two full-width bands (verdict, reperes) carry 16-24px side padding and 48-72px block padding; screenshots at 1440 and 390 show text well inset"
+      }
+    ]
+  }
+}
